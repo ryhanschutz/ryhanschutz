@@ -1,0 +1,97 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 260" width="900" height="260" role="img" aria-label="Ryhan Schutz — Industrial Automation and Cybersystems Engineer">
+  <defs>
+    <pattern id="grid-light" width="24" height="24" patternUnits="userSpaceOnUse">
+      <path d="M 24 0 L 0 0 0 24" fill="none" stroke="#E5E7EB" stroke-width="0.6"/>
+    </pattern>
+    <linearGradient id="accent-fade-light" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#00579D" stop-opacity="1"/>
+      <stop offset="100%" stop-color="#00579D" stop-opacity="0"/>
+    </linearGradient>
+    <style>
+      .mono { font-family: 'JetBrains Mono', 'SFMono-Regular', Consolas, 'Liberation Mono', Menlo, monospace; }
+      .sans { font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif; }
+      @keyframes pulse {
+        0%, 100% { opacity: 1; }
+        50% { opacity: 0.35; }
+      }
+      .led { animation: pulse 2.4s ease-in-out infinite; }
+    </style>
+  </defs>
+
+  <!-- Base frame -->
+  <rect x="0.5" y="0.5" width="899" height="259" rx="6" fill="#FFFFFF" stroke="#D0D7DE" stroke-width="1"/>
+  <rect x="1" y="1" width="898" height="258" rx="5.5" fill="url(#grid-light)" opacity="0.65"/>
+
+  <!-- Left WEG Blue technical bar -->
+  <rect x="0.5" y="0.5" width="4" height="259" rx="2" fill="#00579D"/>
+
+  <!-- Top metadata bar -->
+  <line x1="28" y1="42" x2="872" y2="42" stroke="#E5E7EB" stroke-width="1"/>
+  <text x="28" y="27" class="mono" font-size="10.5" fill="#57606A" letter-spacing="1.4">DATASHEET // REV 2026.1</text>
+  <text x="240" y="27" class="mono" font-size="10.5" fill="#8C959F" letter-spacing="1.2">CENTROWEG · JARAGUÁ DO SUL, SC</text>
+
+  <!-- Status LED indicator -->
+  <circle cx="770" cy="23.5" r="3.5" fill="#00579D" class="led"/>
+  <circle cx="770" cy="23.5" r="6.5" fill="none" stroke="#00579D" stroke-width="0.8" opacity="0.4" class="led"/>
+  <text x="783" y="27" class="mono" font-size="10.5" fill="#1F2328" letter-spacing="1.2">SYS: ONLINE</text>
+
+  <!-- Main typographic lockup -->
+  <text x="28" y="114" class="sans" font-size="44" font-weight="700" fill="#111827" letter-spacing="-1.2">RYHAN SCHUTZ</text>
+  <rect x="28" y="128" width="120" height="2.5" fill="url(#accent-fade-light)"/>
+
+  <text x="28" y="155" class="mono" font-size="13" fill="#24292F" letter-spacing="0.6">CYBERSYSTEMS FOR AUTOMATION</text>
+  <text x="28" y="177" class="mono" font-size="11.5" fill="#57606A" letter-spacing="0.4">PLC Programming · Electrical Panels · Embedded &amp; IIoT Systems</text>
+
+  <!-- Minimalist Industrial Ladder / Signal Bus Schematic (Right) -->
+  <g transform="translate(565, 68)">
+    <!-- Schematic frame -->
+    <rect x="0" y="0" width="307" height="122" rx="4" fill="#F6F8FA" stroke="#D0D7DE" stroke-width="1"/>
+    <text x="12" y="18" class="mono" font-size="9" fill="#6E7781" letter-spacing="1.1">LD // CONTROL_LOOP_01</text>
+    <text x="242" y="18" class="mono" font-size="9" fill="#00579D" letter-spacing="1">IEC 61131</text>
+    <line x1="0" y1="26" x2="307" y2="26" stroke="#D8DEE4" stroke-width="1"/>
+
+    <!-- Power rails -->
+    <line x1="22" y1="38" x2="22" y2="108" stroke="#8C959F" stroke-width="1.5"/>
+    <line x1="285" y1="38" x2="285" y2="108" stroke="#8C959F" stroke-width="1.5"/>
+
+    <!-- Rung 1: Active WEG Blue signal path -->
+    <line x1="22" y1="56" x2="72" y2="56" stroke="#00579D" stroke-width="1.5"/>
+    <!-- Contact 1: NO contact -->
+    <line x1="72" y1="47" x2="72" y2="65" stroke="#1F2328" stroke-width="1.5"/>
+    <line x1="84" y1="47" x2="84" y2="65" stroke="#1F2328" stroke-width="1.5"/>
+    <text x="65" y="42" class="mono" font-size="8.5" fill="#57606A">I0.0</text>
+
+    <line x1="84" y1="56" x2="144" y2="56" stroke="#00579D" stroke-width="1.5"/>
+    <!-- Contact 2: NC contact -->
+    <line x1="144" y1="47" x2="144" y2="65" stroke="#1F2328" stroke-width="1.5"/>
+    <line x1="156" y1="47" x2="156" y2="65" stroke="#1F2328" stroke-width="1.5"/>
+    <line x1="146" y1="63" x2="154" y2="49" stroke="#57606A" stroke-width="1.2"/>
+    <text x="137" y="42" class="mono" font-size="8.5" fill="#57606A">I0.1</text>
+
+    <line x1="156" y1="56" x2="224" y2="56" stroke="#00579D" stroke-width="1.5"/>
+    <!-- Output coil -->
+    <path d="M 230 47 A 10 10 0 0 0 230 65" fill="none" stroke="#00579D" stroke-width="1.6"/>
+    <path d="M 244 47 A 10 10 0 0 1 244 65" fill="none" stroke="#00579D" stroke-width="1.6"/>
+    <circle cx="237" cy="56" r="2.2" fill="#00579D" class="led"/>
+    <text x="225" y="42" class="mono" font-size="8.5" fill="#1F2328">Q0.0</text>
+    <line x1="250" y1="56" x2="285" y2="56" stroke="#00579D" stroke-width="1.5"/>
+
+    <!-- Rung 2: Telemetry branch -->
+    <line x1="22" y1="92" x2="72" y2="92" stroke="#8C959F" stroke-width="1.2"/>
+    <rect x="72" y="81" width="66" height="22" rx="2" fill="#FFFFFF" stroke="#D0D7DE" stroke-width="1"/>
+    <text x="86" y="95" class="mono" font-size="9" fill="#24292F">ESP32</text>
+
+    <line x1="138" y1="92" x2="162" y2="92" stroke="#8C959F" stroke-width="1.2"/>
+    <rect x="162" y="81" width="54" height="22" rx="2" fill="#FFFFFF" stroke="#D0D7DE" stroke-width="1"/>
+    <text x="175" y="95" class="mono" font-size="9" fill="#24292F">MQTT</text>
+
+    <line x1="216" y1="92" x2="236" y2="92" stroke="#8C959F" stroke-width="1.2"/>
+    <rect x="236" y="81" width="38" height="22" rx="2" fill="#FFFFFF" stroke="#00579D" stroke-width="1"/>
+    <text x="245" y="95" class="mono" font-size="9" fill="#00579D">API</text>
+    <line x1="274" y1="92" x2="285" y2="92" stroke="#8C959F" stroke-width="1.2"/>
+  </g>
+
+  <!-- Bottom spec strip -->
+  <line x1="28" y1="214" x2="872" y2="214" stroke="#E5E7EB" stroke-width="1"/>
+  <text x="28" y="238" class="mono" font-size="10.5" fill="#57606A" letter-spacing="0.8">SIEMENS S7   ·   MITSUBISHI FX   ·   WEG PLC   ·   AUTOCAD / EPLAN   ·   ESP32 / STM32   ·   JAVA / C++ / REACT</text>
+</svg>

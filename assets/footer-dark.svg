@@ -1,0 +1,11 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 48" width="900" height="48" role="img" aria-label="End of Datasheet — Ryhan Schutz">
+  <defs>
+    <style>
+      .mono { font-family: 'JetBrains Mono', 'SFMono-Regular', Consolas, 'Liberation Mono', Menlo, monospace; }
+    </style>
+  </defs>
+  <rect x="0.5" y="0.5" width="899" height="47" rx="6" fill="#0D1117" stroke="#262C36" stroke-width="1"/>
+  <rect x="16" y="19" width="10" height="10" rx="1.5" fill="#00579D"/>
+  <text x="36" y="28" class="mono" font-size="10" fill="#8B949E" letter-spacing="1.2">END OF DATASHEET // RYHAN SCHUTZ</text>
+  <text x="618" y="28" class="mono" font-size="10" fill="#6E7681" letter-spacing="1">JARAGUÁ DO SUL, BR · 26.4851° S, 49.0713° W</text>
+</svg>
