@@ -1,97 +1,245 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 260" width="900" height="260" role="img" aria-label="Ryhan Schutz — Industrial Automation and Cybersystems Engineer">
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 240" width="900" height="240" role="img" aria-label="Ryhan Schutz — Industrial Automation and Animated PLC Ladder">
   <defs>
     <pattern id="grid-light" width="24" height="24" patternUnits="userSpaceOnUse">
       <path d="M 24 0 L 0 0 0 24" fill="none" stroke="#E5E7EB" stroke-width="0.6"/>
     </pattern>
-    <linearGradient id="accent-fade-light" x1="0%" y1="0%" x2="100%" y2="0%">
-      <stop offset="0%" stop-color="#00579D" stop-opacity="1"/>
+    <linearGradient id="accent-line-light" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#00579D"/>
+      <stop offset="65%" stop-color="#0070C9"/>
       <stop offset="100%" stop-color="#00579D" stop-opacity="0"/>
     </linearGradient>
     <style>
       .mono { font-family: 'JetBrains Mono', 'SFMono-Regular', Consolas, 'Liberation Mono', Menlo, monospace; }
       .sans { font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif; }
-      @keyframes pulse {
+
+      /* 8s PLC Scan Cycle Choreography */
+      @keyframes i00-active {
+        0%, 7%, 23%, 100% { opacity: 0; }
+        9%, 21% { opacity: 1; }
+      }
+      @keyframes m00-active {
+        0%, 9%, 83%, 100% { opacity: 0; }
+        11%, 81% { opacity: 1; }
+      }
+      @keyframes selo-active {
+        0%, 10%, 83%, 100% { opacity: 0; }
+        12%, 81% { opacity: 1; }
+      }
+      @keyframes i01-open {
+        0%, 81%, 95%, 100% { opacity: 0; }
+        83%, 93% { opacity: 1; }
+      }
+      @keyframes ton-fill {
+        0%, 13% { stroke-dashoffset: 52; opacity: 0.9; }
+        44%, 81% { stroke-dashoffset: 0; opacity: 1; }
+        83%, 100% { stroke-dashoffset: 52; opacity: 0; }
+      }
+      @keyframes q00-active {
+        0%, 43%, 83%, 100% { opacity: 0; }
+        45%, 81% { opacity: 1; }
+      }
+      @keyframes flow {
+        from { stroke-dashoffset: 24; }
+        to { stroke-dashoffset: 0; }
+      }
+      @keyframes run-blink {
         0%, 100% { opacity: 1; }
         50% { opacity: 0.35; }
       }
-      .led { animation: pulse 2.4s ease-in-out infinite; }
+
+      .anim-i00 { animation: i00-active 8s linear infinite; }
+      .anim-m00 { animation: m00-active 8s linear infinite; }
+      .anim-selo { animation: selo-active 8s linear infinite; }
+      .anim-i01-open { animation: i01-open 8s linear infinite; }
+      .anim-ton { animation: ton-fill 8s linear infinite; }
+      .anim-q00 { animation: q00-active 8s linear infinite; }
+      .flow-wire {
+        stroke-dasharray: 5 7;
+        animation: flow 0.9s linear infinite;
+      }
+      .run-led { animation: run-blink 2s ease-in-out infinite; }
     </style>
   </defs>
 
-  <!-- Base frame -->
-  <rect x="0.5" y="0.5" width="899" height="259" rx="6" fill="#FFFFFF" stroke="#D0D7DE" stroke-width="1"/>
-  <rect x="1" y="1" width="898" height="258" rx="5.5" fill="url(#grid-light)" opacity="0.65"/>
+  <!-- Card frame -->
+  <rect x="0.5" y="0.5" width="899" height="239" rx="8" fill="#FFFFFF" stroke="#D0D7DE" stroke-width="1"/>
+  <rect x="1" y="1" width="898" height="238" rx="7.5" fill="url(#grid-light)" opacity="0.65"/>
+  <rect x="0.5" y="0.5" width="4" height="239" rx="2" fill="#00579D"/>
 
-  <!-- Left WEG Blue technical bar -->
-  <rect x="0.5" y="0.5" width="4" height="259" rx="2" fill="#00579D"/>
+  <!-- Left: Clean Identity -->
+  <g transform="translate(34, 0)">
+    <text x="0" y="92" class="sans" font-size="42" font-weight="700" fill="#111827" letter-spacing="-1.1">RYHAN SCHUTZ</text>
+    <rect x="0" y="106" width="136" height="2.5" fill="url(#accent-line-light)"/>
 
-  <!-- Top metadata bar -->
-  <line x1="28" y1="42" x2="872" y2="42" stroke="#E5E7EB" stroke-width="1"/>
-  <text x="28" y="27" class="mono" font-size="10.5" fill="#57606A" letter-spacing="1.4">DATASHEET // REV 2026.1</text>
-  <text x="240" y="27" class="mono" font-size="10.5" fill="#8C959F" letter-spacing="1.2">CENTROWEG · JARAGUÁ DO SUL, SC</text>
+    <text x="0" y="135" class="mono" font-size="13" fill="#24292F" letter-spacing="0.5">INDUSTRIAL AUTOMATION · CENTROWEG</text>
+    <text x="0" y="157" class="mono" font-size="11.5" fill="#57606A">PLC · Electrical Panels · Embedded &amp; IIoT</text>
 
-  <!-- Status LED indicator -->
-  <circle cx="770" cy="23.5" r="3.5" fill="#00579D" class="led"/>
-  <circle cx="770" cy="23.5" r="6.5" fill="none" stroke="#00579D" stroke-width="0.8" opacity="0.4" class="led"/>
-  <text x="783" y="27" class="mono" font-size="10.5" fill="#1F2328" letter-spacing="1.2">SYS: ONLINE</text>
+    <!-- Live PLC Hardware I/O LED Strip (synced with Ladder) -->
+    <g transform="translate(0, 184)">
+      <rect x="0" y="0" width="322" height="28" rx="4" fill="#F6F8FA" stroke="#D0D7DE" stroke-width="1"/>
 
-  <!-- Main typographic lockup -->
-  <text x="28" y="114" class="sans" font-size="44" font-weight="700" fill="#111827" letter-spacing="-1.2">RYHAN SCHUTZ</text>
-  <rect x="28" y="128" width="120" height="2.5" fill="url(#accent-fade-light)"/>
+      <!-- RUN -->
+      <circle cx="16" cy="14" r="3.2" fill="#00579D" class="run-led"/>
+      <text x="25" y="17.5" class="mono" font-size="9.5" fill="#24292F">RUN</text>
 
-  <text x="28" y="155" class="mono" font-size="13" fill="#24292F" letter-spacing="0.6">CYBERSYSTEMS FOR AUTOMATION</text>
-  <text x="28" y="177" class="mono" font-size="11.5" fill="#57606A" letter-spacing="0.4">PLC Programming · Electrical Panels · Embedded &amp; IIoT Systems</text>
+      <line x1="58" y1="6" x2="58" y2="22" stroke="#D0D7DE" stroke-width="1"/>
 
-  <!-- Minimalist Industrial Ladder / Signal Bus Schematic (Right) -->
-  <g transform="translate(565, 68)">
-    <!-- Schematic frame -->
-    <rect x="0" y="0" width="307" height="122" rx="4" fill="#F6F8FA" stroke="#D0D7DE" stroke-width="1"/>
-    <text x="12" y="18" class="mono" font-size="9" fill="#6E7781" letter-spacing="1.1">LD // CONTROL_LOOP_01</text>
-    <text x="242" y="18" class="mono" font-size="9" fill="#00579D" letter-spacing="1">IEC 61131</text>
-    <line x1="0" y1="26" x2="307" y2="26" stroke="#D8DEE4" stroke-width="1"/>
+      <!-- I0.0 LED -->
+      <circle cx="74" cy="14" r="3" fill="#D0D7DE"/>
+      <circle cx="74" cy="14" r="3.2" fill="#00579D" class="anim-i00"/>
+      <text x="83" y="17.5" class="mono" font-size="9.5" fill="#57606A">I0.0</text>
 
-    <!-- Power rails -->
-    <line x1="22" y1="38" x2="22" y2="108" stroke="#8C959F" stroke-width="1.5"/>
-    <line x1="285" y1="38" x2="285" y2="108" stroke="#8C959F" stroke-width="1.5"/>
+      <!-- I0.1 LED -->
+      <circle cx="134" cy="14" r="3" fill="#D0D7DE"/>
+      <circle cx="134" cy="14" r="3.2" fill="#CF222E" class="anim-i01-open"/>
+      <text x="143" y="17.5" class="mono" font-size="9.5" fill="#57606A">I0.1</text>
 
-    <!-- Rung 1: Active WEG Blue signal path -->
-    <line x1="22" y1="56" x2="72" y2="56" stroke="#00579D" stroke-width="1.5"/>
-    <!-- Contact 1: NO contact -->
-    <line x1="72" y1="47" x2="72" y2="65" stroke="#1F2328" stroke-width="1.5"/>
-    <line x1="84" y1="47" x2="84" y2="65" stroke="#1F2328" stroke-width="1.5"/>
-    <text x="65" y="42" class="mono" font-size="8.5" fill="#57606A">I0.0</text>
+      <!-- M0.0 LED -->
+      <circle cx="194" cy="14" r="3" fill="#D0D7DE"/>
+      <circle cx="194" cy="14" r="3.2" fill="#00579D" class="anim-m00"/>
+      <text x="203" y="17.5" class="mono" font-size="9.5" fill="#57606A">M0.0</text>
 
-    <line x1="84" y1="56" x2="144" y2="56" stroke="#00579D" stroke-width="1.5"/>
-    <!-- Contact 2: NC contact -->
-    <line x1="144" y1="47" x2="144" y2="65" stroke="#1F2328" stroke-width="1.5"/>
-    <line x1="156" y1="47" x2="156" y2="65" stroke="#1F2328" stroke-width="1.5"/>
-    <line x1="146" y1="63" x2="154" y2="49" stroke="#57606A" stroke-width="1.2"/>
-    <text x="137" y="42" class="mono" font-size="8.5" fill="#57606A">I0.1</text>
-
-    <line x1="156" y1="56" x2="224" y2="56" stroke="#00579D" stroke-width="1.5"/>
-    <!-- Output coil -->
-    <path d="M 230 47 A 10 10 0 0 0 230 65" fill="none" stroke="#00579D" stroke-width="1.6"/>
-    <path d="M 244 47 A 10 10 0 0 1 244 65" fill="none" stroke="#00579D" stroke-width="1.6"/>
-    <circle cx="237" cy="56" r="2.2" fill="#00579D" class="led"/>
-    <text x="225" y="42" class="mono" font-size="8.5" fill="#1F2328">Q0.0</text>
-    <line x1="250" y1="56" x2="285" y2="56" stroke="#00579D" stroke-width="1.5"/>
-
-    <!-- Rung 2: Telemetry branch -->
-    <line x1="22" y1="92" x2="72" y2="92" stroke="#8C959F" stroke-width="1.2"/>
-    <rect x="72" y="81" width="66" height="22" rx="2" fill="#FFFFFF" stroke="#D0D7DE" stroke-width="1"/>
-    <text x="86" y="95" class="mono" font-size="9" fill="#24292F">ESP32</text>
-
-    <line x1="138" y1="92" x2="162" y2="92" stroke="#8C959F" stroke-width="1.2"/>
-    <rect x="162" y="81" width="54" height="22" rx="2" fill="#FFFFFF" stroke="#D0D7DE" stroke-width="1"/>
-    <text x="175" y="95" class="mono" font-size="9" fill="#24292F">MQTT</text>
-
-    <line x1="216" y1="92" x2="236" y2="92" stroke="#8C959F" stroke-width="1.2"/>
-    <rect x="236" y="81" width="38" height="22" rx="2" fill="#FFFFFF" stroke="#00579D" stroke-width="1"/>
-    <text x="245" y="95" class="mono" font-size="9" fill="#00579D">API</text>
-    <line x1="274" y1="92" x2="285" y2="92" stroke="#8C959F" stroke-width="1.2"/>
+      <!-- Q0.0 LED -->
+      <circle cx="258" cy="14" r="3" fill="#D0D7DE"/>
+      <circle cx="258" cy="14" r="3.2" fill="#00579D" class="anim-q00"/>
+      <text x="267" y="17.5" class="mono" font-size="9.5" fill="#1F2328" font-weight="700">Q0.0</text>
+    </g>
   </g>
 
-  <!-- Bottom spec strip -->
-  <line x1="28" y1="214" x2="872" y2="214" stroke="#E5E7EB" stroke-width="1"/>
-  <text x="28" y="238" class="mono" font-size="10.5" fill="#57606A" letter-spacing="0.8">SIEMENS S7   ·   MITSUBISHI FX   ·   WEG PLC   ·   AUTOCAD / EPLAN   ·   ESP32 / STM32   ·   JAVA / C++ / REACT</text>
+  <!-- Right: Animated IEC 61131-3 Ladder Logic (Latch + TON + Output Coil) -->
+  <g transform="translate(418, 20)">
+    <rect x="0" y="0" width="456" height="200" rx="6" fill="#F6F8FA" stroke="#D0D7DE" stroke-width="1"/>
+
+    <!-- Minimal header -->
+    <text x="14" y="21" class="mono" font-size="9.5" fill="#6E7781" letter-spacing="1">OB1 // LATCH_START_STOP.LD</text>
+    <text x="382" y="21" class="mono" font-size="9.5" fill="#00579D" letter-spacing="0.8">IEC 61131</text>
+    <line x1="0" y1="30" x2="456" y2="30" stroke="#D8DEE4" stroke-width="1"/>
+
+    <!-- Power Rails -->
+    <line x1="24" y1="42" x2="24" y2="184" stroke="#00579D" stroke-width="2"/>
+    <line x1="432" y1="42" x2="432" y2="184" stroke="#8C959F" stroke-width="1.6"/>
+
+    <!-- ==================== RUNG 1: START / SELO / STOP -> M0.0 ==================== -->
+    <line x1="24" y1="62" x2="86" y2="62" stroke="#C9D1D9" stroke-width="1.5"/>
+    <line x1="104" y1="62" x2="210" y2="62" stroke="#C9D1D9" stroke-width="1.5"/>
+    <line x1="228" y1="62" x2="354" y2="62" stroke="#C9D1D9" stroke-width="1.5"/>
+    <line x1="378" y1="62" x2="432" y2="62" stroke="#C9D1D9" stroke-width="1.5"/>
+    <path d="M 48 62 L 48 104 L 86 104 M 104 104 L 146 104 L 146 62" fill="none" stroke="#C9D1D9" stroke-width="1.5"/>
+
+    <!-- Energized wire: L+ -> I0.0 -> node -->
+    <g class="anim-i00">
+      <line x1="24" y1="62" x2="86" y2="62" stroke="#00579D" stroke-width="2.2"/>
+      <line x1="104" y1="62" x2="146" y2="62" stroke="#00579D" stroke-width="2.2"/>
+      <line x1="24" y1="62" x2="146" y2="62" stroke="#66B2FF" stroke-width="1.5" class="flow-wire"/>
+    </g>
+
+    <!-- Energized wire: Selo branch -->
+    <g class="anim-selo">
+      <line x1="24" y1="62" x2="48" y2="62" stroke="#00579D" stroke-width="2.2"/>
+      <path d="M 48 62 L 48 104 L 86 104" fill="none" stroke="#00579D" stroke-width="2.2"/>
+      <path d="M 104 104 L 146 104 L 146 62" fill="none" stroke="#00579D" stroke-width="2.2"/>
+      <path d="M 48 62 L 48 104 L 146 104 L 146 62" fill="none" stroke="#66B2FF" stroke-width="1.5" class="flow-wire"/>
+    </g>
+
+    <!-- Energized wire: node -> I0.1 -> M0.0 -> Rail -->
+    <g class="anim-m00">
+      <line x1="146" y1="62" x2="210" y2="62" stroke="#00579D" stroke-width="2.2"/>
+      <line x1="228" y1="62" x2="354" y2="62" stroke="#00579D" stroke-width="2.2"/>
+      <line x1="378" y1="62" x2="432" y2="62" stroke="#00579D" stroke-width="2.2"/>
+      <line x1="146" y1="62" x2="354" y2="62" stroke="#66B2FF" stroke-width="1.5" class="flow-wire"/>
+    </g>
+
+    <!-- Contact I0.0 (START - NO) -->
+    <text x="77" y="47" class="mono" font-size="8.5" fill="#57606A">I0.0</text>
+    <line x1="86" y1="53" x2="86" y2="71" stroke="#6E7781" stroke-width="1.6"/>
+    <line x1="104" y1="53" x2="104" y2="71" stroke="#6E7781" stroke-width="1.6"/>
+    <g class="anim-i00">
+      <rect x="86" y="55" width="18" height="14" fill="#00579D" opacity="0.22"/>
+      <line x1="86" y1="53" x2="86" y2="71" stroke="#00579D" stroke-width="2"/>
+      <line x1="104" y1="53" x2="104" y2="71" stroke="#00579D" stroke-width="2"/>
+    </g>
+
+    <!-- Contact M0.0 (SELO - NO) -->
+    <text x="76" y="90" class="mono" font-size="8.5" fill="#57606A">M0.0</text>
+    <line x1="86" y1="95" x2="86" y2="113" stroke="#6E7781" stroke-width="1.6"/>
+    <line x1="104" y1="95" x2="104" y2="113" stroke="#6E7781" stroke-width="1.6"/>
+    <g class="anim-selo">
+      <rect x="86" y="97" width="18" height="14" fill="#00579D" opacity="0.22"/>
+      <line x1="86" y1="95" x2="86" y2="113" stroke="#00579D" stroke-width="2"/>
+      <line x1="104" y1="95" x2="104" y2="113" stroke="#00579D" stroke-width="2"/>
+    </g>
+
+    <!-- Contact I0.1 (STOP - NC) -->
+    <text x="202" y="47" class="mono" font-size="8.5" fill="#57606A">I0.1</text>
+    <line x1="210" y1="53" x2="210" y2="71" stroke="#24292F" stroke-width="1.6"/>
+    <line x1="228" y1="53" x2="228" y2="71" stroke="#24292F" stroke-width="1.6"/>
+    <line x1="213" y1="70" x2="225" y2="54" stroke="#57606A" stroke-width="1.4"/>
+    <g class="anim-m00">
+      <line x1="210" y1="53" x2="210" y2="71" stroke="#00579D" stroke-width="2"/>
+      <line x1="228" y1="53" x2="228" y2="71" stroke="#00579D" stroke-width="2"/>
+      <line x1="213" y1="70" x2="225" y2="54" stroke="#00579D" stroke-width="1.5"/>
+    </g>
+    <g class="anim-i01-open">
+      <rect x="210" y="54" width="18" height="16" fill="#CF222E" opacity="0.2"/>
+      <line x1="210" y1="53" x2="210" y2="71" stroke="#CF222E" stroke-width="2"/>
+      <line x1="228" y1="53" x2="228" y2="71" stroke="#CF222E" stroke-width="2"/>
+    </g>
+
+    <!-- Coil M0.0 -->
+    <text x="353" y="47" class="mono" font-size="8.5" fill="#24292F">M0.0</text>
+    <path d="M 358 53 A 11 11 0 0 0 358 71" fill="none" stroke="#8C959F" stroke-width="1.7"/>
+    <path d="M 374 53 A 11 11 0 0 1 374 71" fill="none" stroke="#8C959F" stroke-width="1.7"/>
+    <g class="anim-m00">
+      <path d="M 358 53 A 11 11 0 0 0 358 71" fill="none" stroke="#00579D" stroke-width="2.1"/>
+      <path d="M 374 53 A 11 11 0 0 1 374 71" fill="none" stroke="#00579D" stroke-width="2.1"/>
+      <circle cx="366" cy="62" r="4.2" fill="#00579D"/>
+    </g>
+
+    <!-- ==================== RUNG 2: M0.0 -> TON (T1) -> Q0.0 ==================== -->
+    <line x1="24" y1="154" x2="86" y2="154" stroke="#C9D1D9" stroke-width="1.5"/>
+    <line x1="104" y1="154" x2="188" y2="154" stroke="#C9D1D9" stroke-width="1.5"/>
+    <line x1="262" y1="154" x2="354" y2="154" stroke="#C9D1D9" stroke-width="1.5"/>
+    <line x1="378" y1="154" x2="432" y2="154" stroke="#C9D1D9" stroke-width="1.5"/>
+
+    <!-- Energized wire: L+ -> M0.0 -> TON -->
+    <g class="anim-m00">
+      <line x1="24" y1="154" x2="86" y2="154" stroke="#00579D" stroke-width="2.2"/>
+      <line x1="104" y1="154" x2="188" y2="154" stroke="#00579D" stroke-width="2.2"/>
+      <line x1="24" y1="154" x2="188" y2="154" stroke="#66B2FF" stroke-width="1.5" class="flow-wire"/>
+    </g>
+
+    <!-- Contact M0.0 on Rung 2 -->
+    <text x="76" y="139" class="mono" font-size="8.5" fill="#57606A">M0.0</text>
+    <line x1="86" y1="145" x2="86" y2="163" stroke="#6E7781" stroke-width="1.6"/>
+    <line x1="104" y1="145" x2="104" y2="163" stroke="#6E7781" stroke-width="1.6"/>
+    <g class="anim-m00">
+      <rect x="86" y="147" width="18" height="14" fill="#00579D" opacity="0.22"/>
+      <line x1="86" y1="145" x2="86" y2="163" stroke="#00579D" stroke-width="2"/>
+      <line x1="104" y1="145" x2="104" y2="163" stroke="#00579D" stroke-width="2"/>
+    </g>
+
+    <!-- Timer Block TON (T1) -->
+    <rect x="188" y="134" width="74" height="40" rx="3" fill="#FFFFFF" stroke="#D0D7DE" stroke-width="1.2"/>
+    <rect x="188" y="134" width="74" height="40" rx="3" fill="none" stroke="#00579D" stroke-width="1.4" class="anim-m00"/>
+    <text x="200" y="149" class="mono" font-size="8.5" fill="#1F2328" font-weight="700">TON · T1</text>
+    <line x1="199" y1="160" x2="251" y2="160" stroke="#E5E7EB" stroke-width="6" stroke-linecap="round"/>
+    <line x1="199" y1="160" x2="251" y2="160" stroke="#00579D" stroke-width="6" stroke-linecap="round" stroke-dasharray="52" stroke-dashoffset="52" class="anim-ton"/>
+
+    <!-- Energized wire: TON -> Q0.0 -> Rail -->
+    <g class="anim-q00">
+      <line x1="262" y1="154" x2="354" y2="154" stroke="#00579D" stroke-width="2.2"/>
+      <line x1="378" y1="154" x2="432" y2="154" stroke="#00579D" stroke-width="2.2"/>
+      <line x1="262" y1="154" x2="432" y2="154" stroke="#66B2FF" stroke-width="1.5" class="flow-wire"/>
+    </g>
+
+    <!-- Output Coil Q0.0 -->
+    <text x="353" y="139" class="mono" font-size="8.5" fill="#1F2328" font-weight="700">Q0.0</text>
+    <path d="M 358 145 A 11 11 0 0 0 358 163" fill="none" stroke="#8C959F" stroke-width="1.7"/>
+    <path d="M 374 145 A 11 11 0 0 1 374 163" fill="none" stroke="#8C959F" stroke-width="1.7"/>
+    <g class="anim-q00">
+      <path d="M 358 145 A 11 11 0 0 0 358 163" fill="none" stroke="#00579D" stroke-width="2.2"/>
+      <path d="M 374 145 A 11 11 0 0 1 374 163" fill="none" stroke="#00579D" stroke-width="2.2"/>
+      <circle cx="366" cy="154" r="4.8" fill="#00579D"/>
+    </g>
+  </g>
 </svg>
